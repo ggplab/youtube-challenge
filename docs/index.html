@@ -49,17 +49,21 @@
   .sect-hint { font-size:13px; color:var(--ink-faint); margin-bottom:16px; }
 
   .scroller { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; }
-  table.grid { border-collapse:separate; border-spacing:0; width:100%; min-width:840px; }
+  /* table-layout:fixed — 사이클 6열을 항상 같은 너비로. 자동 레이아웃은 내용에 따라
+     열 폭이 제각각이 되어 격자 세로선이 어긋난다. */
+  table.grid { border-collapse:separate; border-spacing:0; width:100%; min-width:840px; table-layout:fixed; }
   table.grid th, table.grid td { padding:0; }
   table.grid thead th { font-size:12px; font-weight:800; color:var(--ink-soft); padding:0 0 10px;
     text-align:center; white-space:nowrap; }
-  table.grid thead th.who { text-align:left; padding-left:2px; }
+  table.grid thead th.who { text-align:left; padding-left:2px; width:158px; }
   table.grid thead th .dl { display:block; font-size:10.5px; font-weight:600; color:var(--ink-faint); }
-  .who-cell { padding:9px 12px 9px 2px !important; vertical-align:middle; min-width:150px; }
+  .who-cell { padding:9px 12px 9px 2px !important; vertical-align:middle; }
   .who-name { font-weight:800; font-size:14.5px; }
-  .who-ch { font-size:11.5px; color:var(--ink-faint); }
-  .cellwrap { padding:4px 3px !important; }
-  .cell { border-radius:10px; padding:7px 4px; text-align:center; border:1.5px solid transparent; }
+  .who-ch { font-size:11.5px; color:var(--ink-faint); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cellwrap { padding:4px 3px !important; vertical-align:top; }
+  /* 칸 높이 고정 — 날짜 줄이 있는 칸(제출됨)과 없는 칸의 높이가 달라지면 가로선이 어긋난다 */
+  .cell { border-radius:10px; padding:4px; text-align:center; border:1.5px solid transparent;
+    height:46px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
   .cell + .cell { margin-top:4px; }
   .cell .tag { font-size:10.5px; font-weight:800; letter-spacing:.02em; display:block; }
   .cell .when { font-size:10.5px; color:var(--ink-faint); display:block; margin-top:1px; }
@@ -193,9 +197,11 @@
 <div class="doc">
   <nav class="topnav">
     <a href="./" class="active">대시보드</a>
-    <a href="plan/">채널 기획서</a>
-    <a href="ot/">OT 자료</a>
     <a href="proposal/">제안서</a>
+    <a href="plan/">채널 기획서</a>
+    <a href="submit/">영상 기획안</a>
+    <a href="verify/">영상 인증</a>
+    <a href="ot/">OT 자료</a>
   </nav>
 
   <div class="eyebrow">YOUTUBE CHALLENGE · SUBMISSIONS</div>
@@ -279,11 +285,12 @@
   const CYCLES = [
     // 사이클1은 예외 — 채널 기획서를 쓴 주라 기획안과 영상을 08-02에 함께 낸다
     { n:1, start:'2026-07-20', planDue:'2026-08-02', videoDue:'2026-08-02' },
-    { n:2, start:'2026-08-03', planDue:'2026-08-09', videoDue:'2026-08-16' },
-    { n:3, start:'2026-08-17', planDue:'2026-08-23', videoDue:'2026-08-30' },
-    { n:4, start:'2026-08-31', planDue:'2026-09-06', videoDue:'2026-09-13' },
-    { n:5, start:'2026-09-14', planDue:'2026-09-20', videoDue:'2026-09-27' },
-    { n:6, start:'2026-09-28', planDue:'2026-10-04', videoDue:'2026-10-11' }
+    // 2026-08-20 공지: 사이클 2 마감을 08-30(일)로 연장, 이후 사이클 전부 2주 순연
+    { n:2, start:'2026-08-03', planDue:'2026-08-23', videoDue:'2026-08-30' },
+    { n:3, start:'2026-08-31', planDue:'2026-09-06', videoDue:'2026-09-13' },
+    { n:4, start:'2026-09-14', planDue:'2026-09-20', videoDue:'2026-09-27' },
+    { n:5, start:'2026-09-28', planDue:'2026-10-04', videoDue:'2026-10-11' },
+    { n:6, start:'2026-10-12', planDue:'2026-10-18', videoDue:'2026-10-25' }
   ];
 
   const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -347,6 +354,11 @@
       notice.innerHTML = '이번 사이클은 예외입니다 — 채널 기획서를 쓴 주라 '
         + '<b>영상 기획안과 영상을 8월 2일(일) 자정까지 함께</b> 제출합니다. '
         + '사이클 2부터는 기획 주와 제작 주가 나뉩니다.';
+      notice.hidden = false;
+    } else if (cur.n === 2 && now < dueAt(cur.videoDue)) {
+      notice.innerHTML = '<b>사이클 2 마감이 연장되었습니다</b> (08-20 공지) — '
+        + '기획안 <b>8/23(일)</b>, 영상 <b>8/30(일)</b> 자정까지. '
+        + '이후 사이클도 전부 2주씩 순연됩니다 (사이클 6 종료 10/25).';
       notice.hidden = false;
     } else {
       notice.hidden = true;
