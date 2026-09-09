@@ -89,4 +89,4 @@ description: 유튜브 채널 콘셉트·포지셔닝을 3단계(사업 기준 �
 - Phase 1: `_archive` 롤모델 서치(03-31) + 저자 벤치마크(05-19)를 대조해 레퍼런스 3개를 역할별 재판정, 채널 한 장 기획서 초안 작성
 - Phase 2: 스윕 8카테고리 × Sonnet 에이전트로 43채널 발굴 → 병합·제외 후 35채널 스코어링 → **(30, 88) "비개발자 대상 E2E 시스템 구축" 공백 발견** (빈 이유 = 공급 난이도 = 해자)
 - Phase 3: yc-office-hours 전제 4종 합의 → 대안 A/B/C 비교 → **접근 C 빌드 인 퍼블릭 확정** (+제약 버전 번역 보정), 과제 3개 날짜 확정
-- 원본 산출물: `~/Projects/youtube-challenge/plan/limjung-channel-plan.md` · `plan/positioning-map.html` · `~/Projects/ggplab-business/docs/office-hours/2026-07-19-youtube-channel-launch.md` (페르소나·수강생 등 세부는 원 파일 참조)
+- 원본 산출물: `~/Projects/biz-operation/youtube-challenge/plan/limjung-channel-plan.md` · `plan/positioning-map.html` · `~/Projects/ggplab-business/docs/office-hours/2026-07-19-youtube-channel-launch.md` (페르소나·수강생 등 세부는 원 파일 참조)
