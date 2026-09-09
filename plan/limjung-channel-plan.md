@@ -1,7 +1,7 @@
 # 채널 한 장 기획서 — 임정 (v0.2, 2026-07-19)
 
 > 📍 **이 문서는 챌린지 제출본이다.** 채널 전략의 현행 SSOT는
-> `~/Projects/sns-content-hub/guides/channel-strategy.md` (2026-07-23 이관).
+> `~/Projects/buildnwrite-omsu-hub/sns/guides/channel-strategy.md` (2026-07-23 이관, 2026-09 buildnwrite-omsu-hub로 병합).
 > 전략이 바뀌면 그쪽을 먼저 고치고 이 문서에 반영한다 — 반대 방향 금지.
 >
 > 이관 시 함께 결정된 것 (2026-07-23): **메일리 폐기 · Instagram 정리** → 3채널(YouTube/LinkedIn/Threads) 확정.
